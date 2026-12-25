@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0B1F1A" />
+    <title>Merry Christmas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body,
+      #root {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        min-height: 100dvh;
+        background-color: #0b1f1a;
+        overflow: hidden;
+        -webkit-tap-highlight-color: transparent;
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      @keyframes twinkleA {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 1; }
+      }
+      @keyframes twinkleB {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.3; }
+      }
+      @keyframes snowDrift {
+        0% { transform: translate3d(0, -8vh, 0); opacity: 0; }
+        12% { opacity: 0.78; }
+        88% { opacity: 0.72; }
+        100% { transform: translate3d(var(--drift, 18px), 108vh, 0); opacity: 0; }
+      }
+      @keyframes gentlePulse {
+        0%, 100% { opacity: 0.68; transform: translateY(0); }
+        50% { opacity: 1; transform: translateY(-3px); }
+      }
+
+      .light-a { animation: twinkleA 1.7s ease-in-out infinite; }
+      .light-b { animation: twinkleB 2.1s ease-in-out infinite; }
+      .light-c { animation: twinkleA 2.5s ease-in-out 0.4s infinite; }
+      .snow-dot {
+        position: fixed;
+        top: 0;
+        border-radius: 999px;
+        background: #f7f3ea;
+        pointer-events: none;
+        will-change: transform, opacity;
+        animation-name: snowDrift;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+      }
+      .hint-pulse {
+        animation: gentlePulse 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .light-a,
+        .light-b,
+        .light-c,
+        .hint-pulse {
+          animation: none !important;
+        }
+        .snow-dot {
+          animation: none !important;
+          opacity: 0.35;
+        }
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .gift-hit:hover {
+          transform: scale(1.03);
+        }
+      }
+      .gift-hit {
+        transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .gift-hit:active {
+        transform: scale(0.96);
+      }
+      .ctrl-btn {
+        transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), opacity 180ms ease;
+      }
+      .ctrl-btn:active {
+        transform: scale(0.92);
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-Byz8CGuy.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
